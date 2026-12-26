@@ -1,0 +1,27 @@
+{
+  "schema": "winnow.research-review.v3",
+  "status": "approved",
+  "edition_date": "2026-10-13",
+  "dossier_sha256": "3befa83efc6f66bd89a509c5356be2bf537c74e713507af32d84ef0671a920bc",
+  "reviewed_at": "2026-10-13T14:56:00Z",
+  "checks": {
+    "calendar": "pass",
+    "pre_event_cutoff": "pass",
+    "sources": "pass",
+    "methodology": "pass",
+    "evidence_gaps": "pass",
+    "arithmetic": "pass",
+    "omission_audit": "pass",
+    "limitations": "pass"
+  },
+  "rationale": {
+    "calendar": "Fresh Nasdaq requests were checked for 14 and 15 October at review time; retained queue evidence contains timestamped Nasdaq calendar payloads and market snapshots.",
+    "pre_event_cutoff": "Every selected event is dated 14 or 15 October. The declared as-of is 13 October 14:56 UTC; no 13 October event was selected.",
+    "sources": "Each selected candidate names calendar and market URLs and points to retained local source material. Lane 1 also retains issuer and independent expectation evidence.",
+    "methodology": "This is a v3 qualitative, pre-event research update. It does not inherit, restate, or compare legacy v1/v2 ordinal scores.",
+    "evidence_gaps": "Every candidate discloses its current-quarter expectation limitation rather than converting missing data into a score or assertion.",
+    "arithmetic": "No numeric rank or return forecast is published in v3; therefore there is no undisclosed scoring arithmetic to validate.",
+    "omission_audit": "The 13 October events were excluded because their pre-market outcomes may already be known; 16 October events were excluded because they fall outside the declared two-day window.",
+    "limitations": "The edition is research only, contains no trade instruction, does not predict direction or return magnitude, and relies partly on prior-quarter issuer/expectation context where stated."
+  }
+}

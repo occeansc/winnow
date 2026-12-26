@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Winnow · Method</title>
+<meta name="description" content="How Winnow selects and grades research.">
+<meta name="theme-color" content="#0a0e16" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#f6f4ee" media="(prefers-color-scheme: light)">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Winnow">
+<meta property="og:title" content="Winnow · Method">
+<meta property="og:description" content="How Winnow selects and grades research.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="icon-512.png">
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="stylesheet" href="styles.css">
+<script src="app.js" defer></script>
+<script defer src="/_vercel/insights/script.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><div class="wrap">
+<a class="brand" href=""><span class="mark" aria-hidden="true">W</span>Winnow</a>
+<nav aria-label="Primary"><a href="">Research</a><a href="ledger.html">Ledger</a><a href="method.html" aria-current=page>Method</a></nav>
+</div></header>
+<main id="main">
+<section class="hero"><div class="wrap"><div class="eyebrow">Method</div><h1>How Winnow decides what to publish</h1>
+<p class="lede">Selection, evidence grades and review process.</p></div></section>
+<section class="block"><div class="wrap"><div class="prose">
+<h2>Two lanes</h2>
+<h3>Forward path</h3>
+<p>A candidate requires retained pre-freeze primary issuer disclosures, verified event timing and frozen market data. Grade B research lacks an independent market-expectations source and states that gap; Grade A additionally requires retained external expectations. Each hypothesis states what would confirm it and what would break it. If nothing qualifies, the lane is empty.</p>
+<h3>Event elasticity</h3>
+<p>A market screen. It looks at pre-event price, five-day move, realized volatility, distance from the 60-day high and relative volume, and keeps events that meet at least two criteria. The screen rank is an ordering device. It is not a probability or a forecast.</p>
+<h2>Evidence grades</h2>
+<ul class="grades"><li><span class="tag g-A">Grade A</span><span>Calendar, issuer filing, frozen market data and an external expectation source are all retained.</span></li><li><span class="tag g-B">Grade B</span><span>Calendar, issuer filing and frozen market data are retained. No external expectation source.</span></li><li><span class="tag g-C">Grade C</span><span>Calendar and frozen market data only. A market screen, not issuer research.</span></li></ul>
+<h2>No look-ahead</h2>
+<p>Every edition has a frozen timestamp. An event is a forward candidate only if its release, 8:00 ET before the open or 16:00 ET after the close, is strictly later than that timestamp. Events with unknown timing cannot be shown to precede the release and are rejected. Editions published before this rule was enforced may contain rows that had already reported; they are flagged in the ledger and on the row.</p>
+<h2>Review and immutability</h2>
+<p>New Forward Path candidates require a separate, source-checking independent review, bound to the exact dossier hash; a reviewer name alone cannot approve research. This is independent review, not human attestation or a guarantee. Market-only editions receive deterministic factual checks and do not claim independent thesis approval.</p>
+<p>A second file, the review, binds to the exact SHA-256 of the dossier and records each check. Publication prepares and verifies the edition, ledger and complete site before committing them. If preparation fails, the previous visible edition stays intact.</p>
+<h2>Limits</h2>
+<ul><li>A missing value is missing. It is never imputed or set to zero.</li><li>Calendar dates and timings come from public sources and can change; confirm with the issuer.</li><li>Past-window editions are records, not forecasts.</li></ul>
+</div></div></section>
+</main>
+<footer class="foot"><div class="wrap">
+<p>Research only · Not investment advice.</p>
+<p>Winnow 5.0.0 · <a href="method.html">Method</a> · <a href="ledger.html">Ledger</a></p>
+</div></footer>
+</body>
+</html>

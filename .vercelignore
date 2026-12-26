@@ -1,0 +1,9 @@
+.github
+src
+store
+tests
+scripts
+pyproject.toml
+requirements.txt
+VERSION
+README.md

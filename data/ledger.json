@@ -1,0 +1,364 @@
+{
+  "editions": [
+    {
+      "calendar_rows_observed": null,
+      "dossier_sha256": "3befa83efc6f66bd89a509c5356be2bf537c74e713507af32d84ef0671a920bc",
+      "edition_date": "2026-10-13",
+      "edition_id": "2026-10-13",
+      "eligible_event_count": 57,
+      "findings": {
+        "look_ahead_rows": 0
+      },
+      "lane1": 1,
+      "lane2": 5,
+      "legacy": true,
+      "publication_kind": "manual_research_update",
+      "published_at": "2026-10-13T18:15:40+00:00",
+      "review_sha256": "8334de5195787d87f2582d988800651834489d85ff932488fc29dab7e6da99ae",
+      "window": {
+        "end": "2026-10-15",
+        "start": "2026-10-14"
+      }
+    },
+    {
+      "calendar_rows_observed": null,
+      "dossier_sha256": "5ca5c5813c80eaa0680aa25cb7bcfc0dc7f15ab0132aa42361086d98f7e90e7f",
+      "edition_date": "2026-10-16",
+      "edition_id": "2026-10-16",
+      "eligible_event_count": 343,
+      "findings": {
+        "look_ahead_rows": 0
+      },
+      "lane1": 1,
+      "lane2": 1,
+      "legacy": true,
+      "publication_kind": "normal_friday",
+      "published_at": "2026-10-16T22:01:12+00:00",
+      "review_sha256": "7a0ec4d8c008826e3af15c7244867ad064967eb72237636ccfa4a2d60bd1e773",
+      "window": {
+        "end": "2026-10-23",
+        "start": "2026-10-19"
+      }
+    },
+    {
+      "calendar_rows_observed": 718,
+      "dossier_sha256": "e5be24519d3a8ca3969bf783333da9b21fa0468d6f3869de272dcddf7e637b53",
+      "edition_date": "2026-10-24",
+      "edition_id": "2026-10-24",
+      "eligible_event_count": 718,
+      "findings": {
+        "look_ahead_rows": 0
+      },
+      "lane1": 0,
+      "lane2": 12,
+      "legacy": true,
+      "publication_kind": "manual_research_update",
+      "published_at": "2026-10-24T14:17:57+00:00",
+      "review_sha256": "18b5aa4cbd51e7293babc3976d1b4e114e7447ab7b3369cfaa533b69989bc7eb",
+      "window": {
+        "end": "2026-10-30",
+        "start": "2026-10-26"
+      }
+    },
+    {
+      "calendar_rows_observed": 718,
+      "dossier_sha256": "9307b11227915a09f94ce2e52ad71abb8dea0f72372680778ff72f8f0627537e",
+      "edition_date": "2026-10-25",
+      "edition_id": "2026-10-25",
+      "eligible_event_count": 718,
+      "findings": {
+        "look_ahead_rows": 0
+      },
+      "lane1": 3,
+      "lane2": 12,
+      "legacy": true,
+      "publication_kind": "manual_research_update",
+      "published_at": "2026-10-25T08:35:01+00:00",
+      "review_sha256": "7edfe93ff637973329e4ce8e3ead454e21051bd77135f6ab6d778c570e09bc26",
+      "window": {
+        "end": "2026-10-30",
+        "start": "2026-10-26"
+      }
+    },
+    {
+      "calendar_rows_observed": 718,
+      "dossier_sha256": "7839e4d9d46f474dd2e3969a9ddfc07ccb06b1d769e9fc6108209b13566d61bb",
+      "edition_date": "2026-10-25",
+      "edition_id": "2026-10-25-r2",
+      "eligible_event_count": 718,
+      "findings": {
+        "look_ahead_rows": 0
+      },
+      "lane1": 1,
+      "lane2": 12,
+      "legacy": true,
+      "publication_kind": "manual_research_update",
+      "published_at": "2026-10-25T08:46:19+00:00",
+      "review_sha256": "f3574ef423981e08b445968d6cb946e8a23b4991a41b5f8cfdc924163cb3989e",
+      "window": {
+        "end": "2026-10-30",
+        "start": "2026-10-26"
+      }
+    },
+    {
+      "calendar_rows_observed": 1649,
+      "dossier_sha256": "13d94c99d4ecdf3c58b826372298e41578deb4838c1aa86945f6e4dad4520c5b",
+      "edition_date": "2026-10-30",
+      "edition_id": "2026-10-30",
+      "eligible_event_count": 1260,
+      "findings": {
+        "look_ahead_rows": 0
+      },
+      "lane1": 0,
+      "lane2": 12,
+      "legacy": true,
+      "publication_kind": "manual_research_update",
+      "published_at": "2026-10-30T22:01:03+00:00",
+      "review_sha256": "8438433372824d5b46a96b7fe660325c32769b2fd5ca876477584c2b1b4faa1d",
+      "window": {
+        "end": "2026-11-06",
+        "start": "2026-11-02"
+      }
+    },
+    {
+      "calendar_rows_observed": 1653,
+      "dossier_sha256": "6b15f327e31b99a80b88ffe4447ee687a803a8e0c9b6ad5a935abe2c3797b216",
+      "edition_date": "2026-11-02",
+      "edition_id": "2026-11-02",
+      "eligible_event_count": 1303,
+      "findings": {
+        "look_ahead_rows": 2
+      },
+      "lane1": 0,
+      "lane2": 12,
+      "legacy": true,
+      "publication_kind": "manual_research_update",
+      "published_at": "2026-11-02T22:01:19+00:00",
+      "review_sha256": "bf1825dae7001465432f2b4cbf0bf770fe3e79cbe2d9732806eaf31c8ceeef38",
+      "window": {
+        "end": "2026-11-06",
+        "start": "2026-11-02"
+      }
+    },
+    {
+      "calendar_rows_observed": 1194,
+      "dossier_sha256": "1bb2686bf0bb1c0f851dfef31bebbf1022408d8c29caac0bcb6d612d55eecca9",
+      "edition_date": "2026-11-06",
+      "edition_id": "2026-11-06",
+      "eligible_event_count": 551,
+      "findings": {
+        "look_ahead_rows": 0
+      },
+      "lane1": 0,
+      "lane2": 12,
+      "legacy": true,
+      "publication_kind": "manual_research_update",
+      "published_at": "2026-11-06T22:00:52+00:00",
+      "review_sha256": "aba7dadbbc75773967ee59a1726718558525348a58d0d331aac658782c663666",
+      "window": {
+        "end": "2026-11-13",
+        "start": "2026-11-09"
+      }
+    },
+    {
+      "calendar_rows_observed": 1226,
+      "dossier_sha256": "b9211b41c649eea1c0d841304a3ebb46c25a12d88fddb3acc1ded8f7d485b8b7",
+      "edition_date": "2026-11-09",
+      "edition_id": "2026-11-09",
+      "eligible_event_count": 610,
+      "findings": {
+        "look_ahead_rows": 10
+      },
+      "lane1": 0,
+      "lane2": 12,
+      "legacy": true,
+      "publication_kind": "manual_research_update",
+      "published_at": "2026-11-09T22:00:29+00:00",
+      "review_sha256": "757197ac4c807caea3f3fe28e1b3151fc271f9f856917af3261dd9dd63eb50ad",
+      "window": {
+        "end": "2026-11-13",
+        "start": "2026-11-09"
+      }
+    },
+    {
+      "calendar_rows_observed": 329,
+      "dossier_sha256": "4f69020e1c534f37e073dbabd1b7469563395cafb52278176ed7a3c2e98ec3a7",
+      "edition_date": "2026-11-13",
+      "edition_id": "2026-11-13",
+      "eligible_event_count": 188,
+      "findings": {
+        "look_ahead_rows": 0
+      },
+      "lane1": 0,
+      "lane2": 12,
+      "legacy": true,
+      "publication_kind": "manual_research_update",
+      "published_at": "2026-11-13T22:00:38+00:00",
+      "review_sha256": "c16771aa3dc89631c91289e8f1136f80f48bbb647fc52c83e64271746c7c1ad6",
+      "window": {
+        "end": "2026-11-20",
+        "start": "2026-11-16"
+      }
+    },
+    {
+      "calendar_rows_observed": 425,
+      "dossier_sha256": "aa90177e3fe6bba4aff79bbd42e920149dadf0a6a3bcc11c8c9e68a5f47a8556",
+      "edition_date": "2026-11-16",
+      "edition_id": "2026-11-16",
+      "eligible_event_count": 271,
+      "findings": {
+        "look_ahead_rows": 12
+      },
+      "lane1": 0,
+      "lane2": 12,
+      "legacy": true,
+      "publication_kind": "manual_research_update",
+      "published_at": "2026-11-16T22:00:37+00:00",
+      "review_sha256": "b996ded8858457cd27fbb1196149757ad61586954dfc89e657d3582f4dd2688e",
+      "window": {
+        "end": "2026-11-20",
+        "start": "2026-11-16"
+      }
+    },
+    {
+      "calendar_rows_observed": 147,
+      "dossier_sha256": "9ef5abad8cfd1d9d506a70456afa639d34b1a086e09893c1c7193775798cf9ef",
+      "edition_date": "2026-11-20",
+      "edition_id": "2026-11-20",
+      "eligible_event_count": 70,
+      "findings": {
+        "look_ahead_rows": 0
+      },
+      "lane1": 0,
+      "lane2": 12,
+      "legacy": true,
+      "publication_kind": "manual_research_update",
+      "published_at": "2026-11-20T22:00:36+00:00",
+      "review_sha256": "797af6199d80b5c9c6a0b3bdc68069120822448475d76589c6ba85b440daf088",
+      "window": {
+        "end": "2026-11-27",
+        "start": "2026-11-23"
+      }
+    },
+    {
+      "calendar_rows_observed": 182,
+      "dossier_sha256": "25c57c765e6d1aa9dcaa31d55843c6c92c7f9fe33f1d88e22a70a75d667011f7",
+      "edition_date": "2026-11-23",
+      "edition_id": "2026-11-23",
+      "eligible_event_count": 82,
+      "findings": {
+        "look_ahead_rows": 6
+      },
+      "lane1": 0,
+      "lane2": 12,
+      "legacy": true,
+      "publication_kind": "manual_research_update",
+      "published_at": "2026-11-23T22:00:35+00:00",
+      "review_sha256": "cec590515dc8a30783b61b7ac09d475cb28a753a1a850d986b67884825681fce",
+      "window": {
+        "end": "2026-11-27",
+        "start": "2026-11-23"
+      }
+    },
+    {
+      "calendar_rows_observed": 149,
+      "dossier_sha256": "99347386f40d911492d1b5ed2b07341c166d4f45b7d42a8916fd326e187f2c5d",
+      "edition_date": "2026-11-27",
+      "edition_id": "2026-11-27",
+      "eligible_event_count": 90,
+      "findings": {
+        "look_ahead_rows": 0
+      },
+      "lane1": 0,
+      "lane2": 12,
+      "legacy": true,
+      "publication_kind": "manual_research_update",
+      "published_at": "2026-11-27T22:00:33+00:00",
+      "review_sha256": "0b3efc9802e37d36649f22a5eb6efaa61de0e97a549f6875e8f9453ec05843a1",
+      "window": {
+        "end": "2026-12-04",
+        "start": "2026-11-30"
+      }
+    },
+    {
+      "calendar_rows_observed": 168,
+      "dossier_sha256": "681a3aad06423027367b75266185e895e56d8ed9bdbe07016818048b6aed4171",
+      "edition_date": "2026-11-30",
+      "edition_id": "2026-11-30",
+      "eligible_event_count": 96,
+      "findings": {
+        "look_ahead_rows": 7
+      },
+      "lane1": 0,
+      "lane2": 12,
+      "legacy": true,
+      "publication_kind": "manual_research_update",
+      "published_at": "2026-11-30T22:00:35+00:00",
+      "review_sha256": "fb1b7daf1193ed2768b240dbe0944aaa059230eaf1d482282a67288812c0a29a",
+      "window": {
+        "end": "2026-12-04",
+        "start": "2026-11-30"
+      }
+    },
+    {
+      "calendar_rows_observed": 139,
+      "dossier_sha256": "f0f6073b9c7a05adafcd0fdb13b77329ee7c99d34658583c334d7de8277a09fd",
+      "edition_date": "2026-12-04",
+      "edition_id": "2026-12-04",
+      "eligible_event_count": 65,
+      "findings": {
+        "look_ahead_rows": 0
+      },
+      "lane1": 0,
+      "lane2": 12,
+      "legacy": true,
+      "publication_kind": "manual_research_update",
+      "published_at": "2026-12-04T22:00:37+00:00",
+      "review_sha256": "ac4b0e022d2c74eb8b1dc3e04c865951073cfc7e2dc694bd73f7f9a76a4961a3",
+      "window": {
+        "end": "2026-12-11",
+        "start": "2026-12-07"
+      }
+    },
+    {
+      "calendar_rows_observed": 152,
+      "dossier_sha256": "22122f0039892a412b7c62dac6c636b50cd0f63b021d8add2924c8ae00d61bd3",
+      "edition_date": "2026-12-07",
+      "edition_id": "2026-12-07",
+      "eligible_event_count": 71,
+      "findings": {
+        "look_ahead_rows": 1
+      },
+      "lane1": 0,
+      "lane2": 12,
+      "legacy": true,
+      "publication_kind": "manual_research_update",
+      "published_at": "2026-12-07T22:00:37+00:00",
+      "review_sha256": "28a00b219e8a49dfeb9d2fa8afe49de48f82dd62d98cbb9b34d26e548c9ec466",
+      "window": {
+        "end": "2026-12-11",
+        "start": "2026-12-07"
+      }
+    }
+  ],
+  "schema": "winnow.ledger.v5",
+  "status": {
+    "2026-10-13": "archived",
+    "2026-10-16": "archived",
+    "2026-10-24": "superseded",
+    "2026-10-25": "superseded",
+    "2026-10-25-r2": "archived",
+    "2026-10-30": "superseded",
+    "2026-11-02": "archived",
+    "2026-11-06": "superseded",
+    "2026-11-09": "archived",
+    "2026-11-13": "superseded",
+    "2026-11-16": "archived",
+    "2026-11-20": "superseded",
+    "2026-11-23": "archived",
+    "2026-11-27": "superseded",
+    "2026-11-30": "archived",
+    "2026-12-04": "superseded",
+    "2026-12-07": "current"
+  }
+}

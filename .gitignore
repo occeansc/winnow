@@ -1,0 +1,11 @@
+__pycache__/
+*.py[cod]
+.cycle.lock
+cycle-status.json
+evidence/
+.staging-*/
+.store-backup-*/
+.site-staging-*/
+.site-build-*/
+.*.incoming/
+.*.outgoing/

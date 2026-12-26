@@ -1,0 +1,27 @@
+{
+  "schema": "winnow.research-review.v3",
+  "status": "approved",
+  "edition_date": "2026-10-16",
+  "dossier_sha256": "5ca5c5813c80eaa0680aa25cb7bcfc0dc7f15ab0132aa42361086d98f7e90e7f",
+  "reviewed_at": "2026-10-16T22:00:00Z",
+  "checks": {
+    "calendar_window": "pass",
+    "source_retention": "pass",
+    "lane1_primary_evidence": "pass",
+    "pre_event_cutoff": "pass",
+    "candidate_contract": "pass",
+    "evidence_gaps": "pass",
+    "no_post_earnings_history": "pass",
+    "hash_binding": "pass"
+  },
+  "rationale": {
+    "calendar_window": "Fresh Nasdaq payloads were retained separately for each 19–23 October session. They contain 343 calendar rows in aggregate; GE is dated 20 October and TSLA 21 October, both inside the declared Monday–Friday window.",
+    "source_retention": "The edition records immutable local paths for all five fresh calendar responses and the pre-event Yahoo daily-chart payloads used for GE and TSLA. Candidate source URLs point to the retained calendar and market endpoints.",
+    "lane1_primary_evidence": "GE has retained SEC filing-index and issuer Q2 earnings-release material. The dossier confines the thesis to disclosed Q2 operating results and the July-raised full-year ranges, and does not promote an unretained consensus comparison into a fact.",
+    "pre_event_cutoff": "The declared as-of is 16 October 22:00 UTC. The market payloads end on 16 October and both selected report dates occur later, so no release result or post-release price is used as a feature.",
+    "candidate_contract": "The independent contract validation passed: each candidate has a substantive company-specific thesis or event focus, trigger, invalidation, valid ticker and in-window report date, plus calendar and market URLs.",
+    "evidence_gaps": "Both candidates disclose material limitations. TSLA is grade C because only calendar and market evidence are retained; it is explicitly an exploratory event-focus item rather than a forward-path claim.",
+    "no_post_earnings_history": "The dossier, evidence folder and review contain no post-release return, reaction, performance or price-history record. The only price data are frozen pre-event market snapshots used to describe the setup.",
+    "hash_binding": "SHA-256 was computed from the final dossier bytes before review creation and equals the review binding value: 5ca5c5813c80eaa0680aa25cb7bcfc0dc7f15ab0132aa42361086d98f7e90e7f."
+  }
+}

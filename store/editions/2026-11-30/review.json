@@ -1,0 +1,16 @@
+{
+  "schema": "winnow.research-review.v3",
+  "edition_date": "2026-11-30",
+  "status": "approved",
+  "dossier_sha256": "681a3aad06423027367b75266185e895e56d8ed9bdbe07016818048b6aed4171",
+  "reviewed_at": "2026-11-30T22:00:35+00:00",
+  "checks": {
+    "window_membership": "pass",
+    "known_event_timing": "pass",
+    "frozen_market_snapshot": "pass",
+    "lane1_primary_and_expectation_evidence": "pass",
+    "lane2_market_only_limitations": "pass",
+    "source_url_presence": "pass"
+  },
+  "review_scope": "Deterministic factual review: Lane 1 requires retained primary issuer and external-expectation URLs; Lane 2 requires dated event timing and frozen market evidence. Neither lane certifies a price direction."
+}

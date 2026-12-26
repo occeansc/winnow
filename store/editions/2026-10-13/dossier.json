@@ -1,0 +1,83 @@
+{
+  "schema": "winnow.research-dossier.v3",
+  "edition_date": "2026-10-13",
+  "metadata": {
+    "methodology": "Winnow Research Methodology v3.0",
+    "publication_kind": "manual_research_update",
+    "as_of": "2026-10-13T14:56:00Z",
+    "eligible_event_count": 57,
+    "forecast_window": {"start": "2026-10-14", "end": "2026-10-15"},
+    "evidence_manifest": "Winnow_Research_Queue_2026-10-12.json",
+    "scope_note": "A current-week, pre-event research update. It deliberately excludes 13 October events because their pre-market outcomes may already be known at the stated as-of time, and excludes 16 October events because they are outside this declared research window."
+  },
+  "lane1": [
+    {
+      "symbol": "ASML",
+      "report_date": "2026-10-14",
+      "timing": "time-pre-market",
+      "evidence_grade": "A",
+      "thesis": "ASML's retained issuer release raised 2026 sales outlook to €43–45bn after Q2 net sales of €9.3bn and set Q3 sales at €11–12bn; the research question is whether bookings and mix sustain that higher sales-and-margin path.",
+      "trigger": "Q3 sales within the disclosed €11–12bn range, gross margin within the disclosed 55–57% range, and a maintained full-year outlook would support the elevated operating path.",
+      "invalidation": "Q3 sales or gross margin below the disclosed ranges, weaker bookings commentary, or a full-year outlook reduction would invalidate the raised-outlook thesis.",
+      "evidence_gaps": ["The retained independent expectation reference compares the last reported quarter; it is not asserted as a current-quarter consensus estimate."],
+      "sources": {
+        "calendar": "https://api.nasdaq.com/api/calendar/earnings?date=2026-10-14",
+        "market": "https://query2.finance.yahoo.com/v8/finance/chart/ASML?period1=1779062400&period2=1791849600&interval=1d",
+        "issuer": "https://www.sec.gov/Archives/edgar/data/937966/000162828026048235/pressreleasefinancialresul.htm",
+        "expectations": "https://www.marketbeat.com/stocks/NYSE/ASML/earnings/"
+      },
+      "retained_evidence": [
+        "Winnow_Queue_Evidence_2026-10-12/Winnow_yahoo_chart_ASML.raw",
+        "Winnow_Weekly_Evidence_2026-10-05/Winnow_primary_sources/Winnow_sec_ASML_000162828026048235_pressreleasefinancialresul.htm.raw",
+        "Winnow_Weekly_Evidence_2026-10-05/Winnow_primary_sources/Winnow_marketbeat_NYSE_ASML.raw"
+      ]
+    }
+  ],
+  "lane2": [
+    {
+      "symbol": "HOMB", "report_date": "2026-10-14", "timing": "time-after-hours", "evidence_grade": "B",
+      "event_focus": "Home BancShares tests whether record-revenue momentum and acquired-bank integration remain intact after the prior quarter beat both EPS and revenue expectations, while the event is still pre-release.",
+      "trigger": "Sustained revenue growth and orderly acquired-bank integration without credit deterioration would support the operating-momentum setup.",
+      "invalidation": "Revenue deceleration, integration friction, or unfavorable loan-credit commentary would invalidate the operating-momentum setup.",
+      "evidence_gaps": ["No retained independent current-quarter consensus was used."],
+      "sources": {"calendar": "https://api.nasdaq.com/api/calendar/earnings?date=2026-10-14", "market": "https://query2.finance.yahoo.com/v8/finance/chart/HOMB?period1=1779062400&period2=1791849600&interval=1d", "issuer": "https://www.sec.gov/Archives/edgar/data/1331520/000133152026000106/homb063026earningsrelease.htm"},
+      "retained_evidence": ["Winnow_Queue_Evidence_2026-10-12/Winnow_yahoo_chart_HOMB.raw", "Winnow_Weekly_Evidence_2026-10-05/Winnow_primary_sources/Winnow_sec_HOMB_000133152026000106_homb063026earningsrelease.htm.raw"]
+    },
+    {
+      "symbol": "AA", "report_date": "2026-10-15", "timing": "time-after-hours", "evidence_grade": "B",
+      "event_focus": "Alcoa's event tests whether a prior EPS and revenue miss can reverse while the retained pre-event market record shows a sub-$50 share price and elevated realised volatility.",
+      "trigger": "An EPS and revenue outcome above the prior expectation comparison, with constructive realised-price or cost commentary, would support the positive resolution.",
+      "invalidation": "Another EPS or revenue miss, unfavourable aluminium-price realisation, or cost escalation would invalidate the recovery setup.",
+      "evidence_gaps": ["No retained independent current-quarter consensus was used."],
+      "sources": {"calendar": "https://api.nasdaq.com/api/calendar/earnings?date=2026-10-15", "market": "https://query2.finance.yahoo.com/v8/finance/chart/AA?period1=1779062400&period2=1791849600&interval=1d", "issuer": "https://www.sec.gov/Archives/edgar/data/1675149/000119312526388649/d23778dex991.htm"},
+      "retained_evidence": ["Winnow_Queue_Evidence_2026-10-12/Winnow_yahoo_chart_AA.raw"]
+    },
+    {
+      "symbol": "ERIC", "report_date": "2026-10-15", "timing": "time-pre-market", "evidence_grade": "B",
+      "event_focus": "Ericsson is a revenue-repair event after the retained comparison showed EPS meeting consensus but revenue below estimates; the pre-event question is whether network demand can restore revenue conversion without weakening profitability.",
+      "trigger": "Revenue at or above the prior expectation reference alongside stable profitability would support the revenue-repair setup.",
+      "invalidation": "Another revenue miss, lower profitability, or weaker network-demand commentary would invalidate the revenue-repair setup.",
+      "evidence_gaps": ["No retained independent current-quarter consensus was used."],
+      "sources": {"calendar": "https://api.nasdaq.com/api/calendar/earnings?date=2026-10-15", "market": "https://query2.finance.yahoo.com/v8/finance/chart/ERIC?period1=1779062400&period2=1791849600&interval=1d"},
+      "retained_evidence": ["Winnow_Queue_Evidence_2026-10-12/Winnow_yahoo_chart_ERIC.raw"]
+    },
+    {
+      "symbol": "JBHT", "report_date": "2026-10-15", "timing": "time-after-hours", "evidence_grade": "B",
+      "event_focus": "J.B. Hunt tests whether a prior EPS-and-revenue beat persists against the retained elevated-volatility, pre-event market context and a material reset from its 60-session high.",
+      "trigger": "Another revenue and EPS beat with service-volume or margin commentary that supports conversion would support the event-elasticity setup.",
+      "invalidation": "A revenue or EPS miss, weaker freight-volume commentary, or a margin setback would invalidate the event-elasticity setup.",
+      "evidence_gaps": ["The stored expectation comparison is prior-quarter, not current-quarter consensus."],
+      "sources": {"calendar": "https://api.nasdaq.com/api/calendar/earnings?date=2026-10-15", "market": "https://query2.finance.yahoo.com/v8/finance/chart/JBHT?period1=1779062400&period2=1791849600&interval=1d", "issuer": "https://www.sec.gov/Archives/edgar/data/728535/000143774926024397/jbht20260630_10q.htm"},
+      "retained_evidence": ["Winnow_Queue_Evidence_2026-10-12/Winnow_yahoo_chart_JBHT.raw", "Winnow_Weekly_Evidence_2026-10-05/Winnow_primary_sources/Winnow_sec_JBHT_000143774926024397_jbht20260630_10q.htm.raw"]
+    },
+    {
+      "symbol": "PNC", "report_date": "2026-10-15", "timing": "time-pre-market", "evidence_grade": "B",
+      "event_focus": "PNC tests whether a prior EPS-and-revenue beat is repeatable while the retained pre-event market record shows relative volume above its 20-session average, making credit and funding commentary decisive.",
+      "trigger": "A release that maintains revenue growth and exceeds the prior expectation reference without adverse credit or funding commentary would support the setup.",
+      "invalidation": "An EPS or revenue miss, credit-cost deterioration, or weaker net-interest-income and funding outlook would invalidate the setup.",
+      "evidence_gaps": ["The retained independent comparison is prior-quarter rather than current-quarter consensus."],
+      "sources": {"calendar": "https://api.nasdaq.com/api/calendar/earnings?date=2026-10-15", "market": "https://query2.finance.yahoo.com/v8/finance/chart/PNC?period1=1779062400&period2=1791849600&interval=1d", "issuer": "https://www.sec.gov/Archives/edgar/data/713676/000162828026053170/pnc-20260630.htm"},
+      "retained_evidence": ["Winnow_Queue_Evidence_2026-10-12/Winnow_yahoo_chart_PNC.raw"]
+    }
+  ]
+}

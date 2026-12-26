@@ -1,0 +1,64 @@
+{
+  "schema": "winnow.research-dossier.v3",
+  "edition_date": "2026-10-16",
+  "metadata": {
+    "methodology": "Winnow Research Methodology v3.0",
+    "publication_kind": "normal_friday",
+    "as_of": "2026-10-16T22:00:00Z",
+    "eligible_event_count": 343,
+    "forecast_window": {"start": "2026-10-19", "end": "2026-10-23"},
+    "evidence_manifest": "Winnow_V3_Evidence_2026-10-16",
+    "scope_note": "Fresh Nasdaq calendar snapshots were retained for every session in the 19–23 October US window. Market snapshots were frozen at the 16 October close. The two admitted names are source-backed; the remainder of the calendar was reviewed but not padded into a lane."
+  },
+  "lane1": [
+    {
+      "symbol": "GE",
+      "report_date": "2026-10-20",
+      "timing": "time-pre-market",
+      "evidence_grade": "A",
+      "thesis": "GE Aerospace's retained Q2 issuer release reported 24% adjusted-revenue growth, 27% Commercial Engines & Services revenue growth and raised 2026 operating-profit, EPS and free-cash-flow guidance; the 20 October event tests whether services and delivery execution are sustaining that raised path.",
+      "trigger": "Adjusted revenue growth, Commercial Engines & Services services and equipment commentary, and full-year operating-profit, adjusted-EPS and free-cash-flow guidance at least maintained at the July raised ranges would support the forward path.",
+      "invalidation": "A reduction to the July raised full-year guide, material services or delivery deceleration, or weaker free-cash-flow conversion commentary would invalidate the raised-path thesis.",
+      "evidence_gaps": [
+        "Nasdaq's retained calendar provides a $2.02 EPS forecast but no independently retained revenue or full-quarter consensus series.",
+        "The 16 October market snapshot shows GE 17.68% below its rolling 60-session high; valuation and investor positioning evidence was not retained."
+      ],
+      "sources": {
+        "calendar": "https://api.nasdaq.com/api/calendar/earnings?date=2026-10-20",
+        "market": "https://query2.finance.yahoo.com/v8/finance/chart/GE?period1=1781308800&period2=1793404800&interval=1d",
+        "issuer": "https://www.sec.gov/Archives/edgar/data/40545/000004054526000047/ge2q2026earningsrelease.htm",
+        "expectations": "https://api.nasdaq.com/api/calendar/earnings?date=2026-10-20"
+      },
+      "retained_evidence": [
+        "Winnow_V3_Evidence_2026-10-16/Winnow_nasdaq_2026-10-20.json",
+        "Winnow_V3_Evidence_2026-10-16/Winnow_yahoo_chart_GE.json",
+        "Winnow_V3_Evidence_2026-10-16/Winnow_sec_GE_Q2_2026_earnings_release.html",
+        "Winnow_V3_Evidence_2026-10-16/Winnow_sec_GE_2026-07-16_index.json"
+      ]
+    }
+  ],
+  "lane2": [
+    {
+      "symbol": "TSLA",
+      "report_date": "2026-10-21",
+      "timing": "time-after-hours",
+      "evidence_grade": "C",
+      "event_focus": "Tesla's 21 October event is an exploratory elasticity setup: the frozen 16 October market snapshot shows a 7.31% five-session decline, 30.01% annualised 20-session realised volatility and 1.82 times prior-20-session relative volume; the release must resolve whether those pre-event conditions reflect a fundamental reset or noise.",
+      "trigger": "A source-supported release that clarifies delivery, automotive-margin and free-cash-flow trajectory without a material deterioration in management outlook would resolve the event setup constructively.",
+      "invalidation": "A material deterioration in delivery, automotive-margin or free-cash-flow trajectory, or weaker management outlook, would invalidate the event-elasticity setup.",
+      "evidence_gaps": [
+        "No issuer filing or investor-relations release was retained for Tesla in this edition, so this is not a forward-path candidate.",
+        "No independently retained current-quarter revenue, EPS, delivery or margin consensus series was used.",
+        "The setup is an event-focus research item, not a directional return forecast."
+      ],
+      "sources": {
+        "calendar": "https://api.nasdaq.com/api/calendar/earnings?date=2026-10-21",
+        "market": "https://query2.finance.yahoo.com/v8/finance/chart/TSLA?period1=1781308800&period2=1793404800&interval=1d"
+      },
+      "retained_evidence": [
+        "Winnow_V3_Evidence_2026-10-16/Winnow_nasdaq_2026-10-21.json",
+        "Winnow_V3_Evidence_2026-10-16/Winnow_yahoo_chart_TSLA.json"
+      ]
+    }
+  ]
+}

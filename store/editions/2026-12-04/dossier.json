@@ -1,0 +1,589 @@
+{
+  "schema": "winnow.research-dossier.v3",
+  "edition_date": "2026-12-04",
+  "metadata": {
+    "methodology": "Winnow Research Methodology v3.0",
+    "publication_kind": "manual_research_update",
+    "forecast_window": {
+      "start": "2026-12-07",
+      "end": "2026-12-11"
+    },
+    "as_of": "2026-12-04T22:00:22+00:00",
+    "eligible_event_count": 65,
+    "calendar_rows_observed": 139,
+    "scope_note": "Lane 1 admits only candidates with a retained primary SEC filing plus a separately retained external earnings-expectation page. Lane 2 is independently published from dated Nasdaq events and frozen pre-event Yahoo market state; neither lane is padded or permitted to block the other.",
+    "evidence_manifest": [
+      {
+        "url": "https://api.nasdaq.com/api/calendar/earnings?date=2026-12-07",
+        "path": "Winnow_Queue_Evidence_2026-12-04/Winnow_nasdaq_2026-12-07.raw",
+        "retrieved_at": "2026-12-04T22:00:22+00:00",
+        "status": "ok",
+        "bytes": 2796,
+        "sha256": "2f5b1633d34fd7d0e59a33e8e2ca8bb686637d944381d6aa4e5e1a979dfc6c76",
+        "content_type": "application/json; charset=utf-8",
+        "source": "Nasdaq",
+        "date": "2026-12-07"
+      },
+      {
+        "url": "https://api.nasdaq.com/api/calendar/earnings?date=2026-12-08",
+        "path": "Winnow_Queue_Evidence_2026-12-04/Winnow_nasdaq_2026-12-08.raw",
+        "retrieved_at": "2026-12-04T22:00:22+00:00",
+        "status": "ok",
+        "bytes": 10405,
+        "sha256": "aeb8ed976a7d37d78787037020f536704ac46ecddfc61b055c47702cecce52ec",
+        "content_type": "application/json; charset=utf-8",
+        "source": "Nasdaq",
+        "date": "2026-12-08"
+      },
+      {
+        "url": "https://api.nasdaq.com/api/calendar/earnings?date=2026-12-09",
+        "path": "Winnow_Queue_Evidence_2026-12-04/Winnow_nasdaq_2026-12-09.raw",
+        "retrieved_at": "2026-12-04T22:00:22+00:00",
+        "status": "ok",
+        "bytes": 8932,
+        "sha256": "e187cda3cbce6324d4730a0ed6632d7a8d91564a90bfa98bc408918f57771033",
+        "content_type": "application/json; charset=utf-8",
+        "source": "Nasdaq",
+        "date": "2026-12-09"
+      },
+      {
+        "url": "https://api.nasdaq.com/api/calendar/earnings?date=2026-12-10",
+        "path": "Winnow_Queue_Evidence_2026-12-04/Winnow_nasdaq_2026-12-10.raw",
+        "retrieved_at": "2026-12-04T22:00:22+00:00",
+        "status": "ok",
+        "bytes": 8834,
+        "sha256": "a17d74316e04fde02648c59f924b2aeca44c013288a518fae39621ac487732d7",
+        "content_type": "application/json; charset=utf-8",
+        "source": "Nasdaq",
+        "date": "2026-12-10"
+      },
+      {
+        "url": "https://api.nasdaq.com/api/calendar/earnings?date=2026-12-11",
+        "path": "Winnow_Queue_Evidence_2026-12-04/Winnow_nasdaq_2026-12-11.raw",
+        "retrieved_at": "2026-12-04T22:00:22+00:00",
+        "status": "ok",
+        "bytes": 1699,
+        "sha256": "a889a34f52c7b130ed9227a1b7e4e68ad79d6adfd891d43a3cfe09f52e26149f",
+        "content_type": "application/json; charset=utf-8",
+        "source": "Nasdaq",
+        "date": "2026-12-11"
+      },
+      {
+        "url": "https://stockanalysis.com/stocks/earnings-calendar/?date=2026-12-11",
+        "path": "Winnow_Queue_Evidence_2026-12-04/Winnow_stockanalysis_calendar.raw",
+        "retrieved_at": "2026-12-04T22:00:22+00:00",
+        "status": "ok",
+        "bytes": 76698,
+        "sha256": "e9e360dc0ad176193afee4e5ac4a5fe50486ba6004eb0f16b6aa62eb66274dfb",
+        "content_type": "text/html",
+        "source": "StockAnalysis",
+        "dates": [
+          "2026-12-07",
+          "2026-12-08",
+          "2026-12-09",
+          "2026-12-10",
+          "2026-12-11"
+        ],
+        "dates_requested": [
+          "2026-12-07",
+          "2026-12-08",
+          "2026-12-09",
+          "2026-12-10",
+          "2026-12-11"
+        ],
+        "dates_returned": [],
+        "rows_reconciled": 0,
+        "coverage_status": "unavailable_for_requested_dates"
+      }
+    ]
+  },
+  "lane1": [],
+  "lane2": [
+    {
+      "symbol": "DBI",
+      "company": "Designer Brands Inc.",
+      "report_date": "2026-12-08",
+      "timing": "time-pre-market",
+      "event_focus": "DBI is scheduled to report pre market on 2026-12-08. At the frozen 2026-12-04 close, it was $4.20, -32.3% over five sessions and -42.1% from its 60-session high; the market-only screen flags price_below_50, market_cap_below_2bn, rv20_top_quartile, distance_from_60d_high_20pct, absolute_r5_10pct.",
+      "trigger": "Keep this as an event-elasticity study only if the scheduled date/timing remains confirmed and the release produces a material change against the pre-event market state (five-day move -32.3%, annualized 20-session realized volatility 59.6%).",
+      "invalidation": "Remove from this edition if the issuer changes the report date or timing, or if the frozen market snapshot cannot be reproduced from the retained chart response; this brief makes no directional earnings or valuation claim.",
+      "evidence_grade": "C",
+      "evidence_gaps": [
+        "No retained issuer-specific forward guidance or KPI extraction for this automated market-only brief.",
+        "No independently retained consensus or options-implied expectation source; this is not a directional earnings thesis."
+      ],
+      "sources": {
+        "calendar": "https://api.nasdaq.com/api/calendar/earnings?date=2026-12-08",
+        "market": "https://query2.finance.yahoo.com/v8/finance/chart/DBI?period1=1784246400&period2=1796428800&interval=1d"
+      },
+      "market_context": {
+        "frozen_close": 4.199999809265137,
+        "r5_pct": -32.258065508506085,
+        "rv20_annualized_pct": 59.60487443533829,
+        "distance_from_60d_high_pct": -42.06896814806708,
+        "relative_volume": 1.425466368707112,
+        "market_last_date": "2026-12-04",
+        "triage_flags": [
+          "price_below_50",
+          "market_cap_below_2bn",
+          "rv20_top_quartile",
+          "distance_from_60d_high_20pct",
+          "absolute_r5_10pct"
+        ],
+        "ranking_parts": {
+          "triage_flags": 60.0,
+          "five_day_move": 30.0,
+          "realized_volatility": 13.113072375774424,
+          "distance_from_high": 6.731034903690733,
+          "relative_volume": 3.56366592176778
+        }
+      },
+      "ranking_score": 113.4
+    },
+    {
+      "symbol": "SPWH",
+      "company": "Sportsman's Warehouse Holdings, Inc.",
+      "report_date": "2026-12-09",
+      "timing": "time-after-hours",
+      "event_focus": "SPWH is scheduled to report after hours on 2026-12-09. At the frozen 2026-12-04 close, it was $1.65, 26.0% over five sessions and 0.0% from its 60-session high; the market-only screen flags price_below_50, market_cap_below_2bn, rv20_top_quartile, absolute_r5_10pct, relative_volume_above_1_5x.",
+      "trigger": "Keep this as an event-elasticity study only if the scheduled date/timing remains confirmed and the release produces a material change against the pre-event market state (five-day move 26.0%, annualized 20-session realized volatility 59.8%).",
+      "invalidation": "Remove from this edition if the issuer changes the report date or timing, or if the frozen market snapshot cannot be reproduced from the retained chart response; this brief makes no directional earnings or valuation claim.",
+      "evidence_grade": "C",
+      "evidence_gaps": [
+        "No retained issuer-specific forward guidance or KPI extraction for this automated market-only brief.",
+        "No independently retained consensus or options-implied expectation source; this is not a directional earnings thesis."
+      ],
+      "sources": {
+        "calendar": "https://api.nasdaq.com/api/calendar/earnings?date=2026-12-09",
+        "market": "https://query2.finance.yahoo.com/v8/finance/chart/SPWH?period1=1784246400&period2=1796428800&interval=1d"
+      },
+      "market_context": {
+        "frozen_close": 1.649999976158142,
+        "r5_pct": 25.95420215494004,
+        "rv20_annualized_pct": 59.77371808732208,
+        "distance_from_60d_high_pct": 0.0,
+        "relative_volume": 3.4605721323965173,
+        "market_last_date": "2026-12-04",
+        "triage_flags": [
+          "price_below_50",
+          "market_cap_below_2bn",
+          "rv20_top_quartile",
+          "absolute_r5_10pct",
+          "relative_volume_above_1_5x"
+        ],
+        "ranking_parts": {
+          "triage_flags": 60.0,
+          "five_day_move": 30.0,
+          "realized_volatility": 13.150217979210858,
+          "distance_from_high": 0.0,
+          "relative_volume": 8.651430330991293
+        }
+      },
+      "ranking_score": 111.8
+    },
+    {
+      "symbol": "SKIL",
+      "company": "Skillsoft Corp.",
+      "report_date": "2026-12-09",
+      "timing": "time-after-hours",
+      "event_focus": "SKIL is scheduled to report after hours on 2026-12-09. At the frozen 2026-12-04 close, it was $1.62, -15.2% over five sessions and -74.4% from its 60-session high; the market-only screen flags price_below_50, market_cap_below_2bn, rv20_top_quartile, distance_from_60d_high_20pct, absolute_r5_10pct.",
+      "trigger": "Keep this as an event-elasticity study only if the scheduled date/timing remains confirmed and the release produces a material change against the pre-event market state (five-day move -15.2%, annualized 20-session realized volatility 79.0%).",
+      "invalidation": "Remove from this edition if the issuer changes the report date or timing, or if the frozen market snapshot cannot be reproduced from the retained chart response; this brief makes no directional earnings or valuation claim.",
+      "evidence_grade": "C",
+      "evidence_gaps": [
+        "No retained issuer-specific forward guidance or KPI extraction for this automated market-only brief.",
+        "No independently retained consensus or options-implied expectation source; this is not a directional earnings thesis."
+      ],
+      "sources": {
+        "calendar": "https://api.nasdaq.com/api/calendar/earnings?date=2026-12-09",
+        "market": "https://query2.finance.yahoo.com/v8/finance/chart/SKIL?period1=1784246400&period2=1796428800&interval=1d"
+      },
+      "market_context": {
+        "frozen_close": 1.6200000047683716,
+        "r5_pct": -15.18324434141266,
+        "rv20_annualized_pct": 78.97335820284255,
+        "distance_from_60d_high_pct": -74.40758255459974,
+        "relative_volume": 0.6182605797419719,
+        "market_last_date": "2026-12-04",
+        "triage_flags": [
+          "price_below_50",
+          "market_cap_below_2bn",
+          "rv20_top_quartile",
+          "distance_from_60d_high_20pct",
+          "absolute_r5_10pct"
+        ],
+        "ranking_parts": {
+          "triage_flags": 60.0,
+          "five_day_move": 18.21989320969519,
+          "realized_volatility": 17.37413880462536,
+          "distance_from_high": 9.6,
+          "relative_volume": 1.5456514493549298
+        }
+      },
+      "ranking_score": 106.7
+    },
+    {
+      "symbol": "GLOO",
+      "company": "Gloo Holdings, Inc.",
+      "report_date": "2026-12-08",
+      "timing": "time-after-hours",
+      "event_focus": "GLOO is scheduled to report after hours on 2026-12-08. At the frozen 2026-12-04 close, it was $2.75, 14.3% over five sessions and -44.0% from its 60-session high; the market-only screen flags price_below_50, market_cap_below_2bn, rv20_top_quartile, distance_from_60d_high_20pct, absolute_r5_10pct.",
+      "trigger": "Keep this as an event-elasticity study only if the scheduled date/timing remains confirmed and the release produces a material change against the pre-event market state (five-day move 14.3%, annualized 20-session realized volatility 63.8%).",
+      "invalidation": "Remove from this edition if the issuer changes the report date or timing, or if the frozen market snapshot cannot be reproduced from the retained chart response; this brief makes no directional earnings or valuation claim.",
+      "evidence_grade": "C",
+      "evidence_gaps": [
+        "No retained issuer-specific forward guidance or KPI extraction for this automated market-only brief.",
+        "No independently retained consensus or options-implied expectation source; this is not a directional earnings thesis."
+      ],
+      "sources": {
+        "calendar": "https://api.nasdaq.com/api/calendar/earnings?date=2026-12-08",
+        "market": "https://query2.finance.yahoo.com/v8/finance/chart/GLOO?period1=1784246400&period2=1796428800&interval=1d"
+      },
+      "market_context": {
+        "frozen_close": 2.75,
+        "r5_pct": 14.345115705380461,
+        "rv20_annualized_pct": 63.78154466625685,
+        "distance_from_60d_high_pct": -43.99185161992561,
+        "relative_volume": 1.0197278561061278,
+        "market_last_date": "2026-12-04",
+        "triage_flags": [
+          "price_below_50",
+          "market_cap_below_2bn",
+          "rv20_top_quartile",
+          "distance_from_60d_high_20pct",
+          "absolute_r5_10pct"
+        ],
+        "ranking_parts": {
+          "triage_flags": 60.0,
+          "five_day_move": 17.214138846456553,
+          "realized_volatility": 14.031939826576506,
+          "distance_from_high": 7.038696259188098,
+          "relative_volume": 2.5493196402653195
+        }
+      },
+      "ranking_score": 100.8
+    },
+    {
+      "symbol": "VRA",
+      "company": "Vera Bradley, Inc.",
+      "report_date": "2026-12-10",
+      "timing": "time-pre-market",
+      "event_focus": "VRA is scheduled to report pre market on 2026-12-10. At the frozen 2026-12-04 close, it was $5.28, -10.4% over five sessions and -34.4% from its 60-session high; the market-only screen flags price_below_50, market_cap_below_2bn, rv20_top_quartile, distance_from_60d_high_20pct, absolute_r5_10pct.",
+      "trigger": "Keep this as an event-elasticity study only if the scheduled date/timing remains confirmed and the release produces a material change against the pre-event market state (five-day move -10.4%, annualized 20-session realized volatility 76.7%).",
+      "invalidation": "Remove from this edition if the issuer changes the report date or timing, or if the frozen market snapshot cannot be reproduced from the retained chart response; this brief makes no directional earnings or valuation claim.",
+      "evidence_grade": "C",
+      "evidence_gaps": [
+        "No retained issuer-specific forward guidance or KPI extraction for this automated market-only brief.",
+        "No independently retained consensus or options-implied expectation source; this is not a directional earnings thesis."
+      ],
+      "sources": {
+        "calendar": "https://api.nasdaq.com/api/calendar/earnings?date=2026-12-10",
+        "market": "https://query2.finance.yahoo.com/v8/finance/chart/VRA?period1=1784246400&period2=1796428800&interval=1d"
+      },
+      "market_context": {
+        "frozen_close": 5.28000020980835,
+        "r5_pct": -10.356530908399098,
+        "rv20_annualized_pct": 76.72183008064806,
+        "distance_from_60d_high_pct": -34.40993683595984,
+        "relative_volume": 0.9866176321831298,
+        "market_last_date": "2026-12-04",
+        "triage_flags": [
+          "price_below_50",
+          "market_cap_below_2bn",
+          "rv20_top_quartile",
+          "distance_from_60d_high_20pct",
+          "absolute_r5_10pct"
+        ],
+        "ranking_parts": {
+          "triage_flags": 60.0,
+          "five_day_move": 12.427837090078917,
+          "realized_volatility": 16.878802617742572,
+          "distance_from_high": 5.505589893753575,
+          "relative_volume": 2.4665440804578247
+        }
+      },
+      "ranking_score": 97.3
+    },
+    {
+      "symbol": "SFIX",
+      "company": "Stitch Fix, Inc.",
+      "report_date": "2026-12-10",
+      "timing": "time-after-hours",
+      "event_focus": "SFIX is scheduled to report after hours on 2026-12-10. At the frozen 2026-12-04 close, it was $2.27, -13.4% over five sessions and -26.5% from its 60-session high; the market-only screen flags price_below_50, market_cap_below_2bn, distance_from_60d_high_20pct, absolute_r5_10pct, relative_volume_above_1_5x.",
+      "trigger": "Keep this as an event-elasticity study only if the scheduled date/timing remains confirmed and the release produces a material change against the pre-event market state (five-day move -13.4%, annualized 20-session realized volatility 36.9%).",
+      "invalidation": "Remove from this edition if the issuer changes the report date or timing, or if the frozen market snapshot cannot be reproduced from the retained chart response; this brief makes no directional earnings or valuation claim.",
+      "evidence_grade": "C",
+      "evidence_gaps": [
+        "No retained issuer-specific forward guidance or KPI extraction for this automated market-only brief.",
+        "No independently retained consensus or options-implied expectation source; this is not a directional earnings thesis."
+      ],
+      "sources": {
+        "calendar": "https://api.nasdaq.com/api/calendar/earnings?date=2026-12-10",
+        "market": "https://query2.finance.yahoo.com/v8/finance/chart/SFIX?period1=1784246400&period2=1796428800&interval=1d"
+      },
+      "market_context": {
+        "frozen_close": 2.2699999809265137,
+        "r5_pct": -13.358775569483727,
+        "rv20_annualized_pct": 36.88379228491451,
+        "distance_from_60d_high_pct": -26.537215405173864,
+        "relative_volume": 2.4109961156897097,
+        "market_last_date": "2026-12-04",
+        "triage_flags": [
+          "price_below_50",
+          "market_cap_below_2bn",
+          "distance_from_60d_high_20pct",
+          "absolute_r5_10pct",
+          "relative_volume_above_1_5x"
+        ],
+        "ranking_parts": {
+          "triage_flags": 60.0,
+          "five_day_move": 16.030530683380473,
+          "realized_volatility": 8.114434302681193,
+          "distance_from_high": 4.245954464827818,
+          "relative_volume": 6.027490289224274
+        }
+      },
+      "ranking_score": 94.4
+    },
+    {
+      "symbol": "OXM",
+      "company": "Oxford Industries, Inc.",
+      "report_date": "2026-12-09",
+      "timing": "time-after-hours",
+      "event_focus": "OXM is scheduled to report after hours on 2026-12-09. At the frozen 2026-12-04 close, it was $22.94, -14.2% over five sessions and -27.2% from its 60-session high; the market-only screen flags price_below_50, market_cap_below_2bn, distance_from_60d_high_20pct, absolute_r5_10pct, relative_volume_above_1_5x.",
+      "trigger": "Keep this as an event-elasticity study only if the scheduled date/timing remains confirmed and the release produces a material change against the pre-event market state (five-day move -14.2%, annualized 20-session realized volatility 32.2%).",
+      "invalidation": "Remove from this edition if the issuer changes the report date or timing, or if the frozen market snapshot cannot be reproduced from the retained chart response; this brief makes no directional earnings or valuation claim.",
+      "evidence_grade": "C",
+      "evidence_gaps": [
+        "No retained issuer-specific forward guidance or KPI extraction for this automated market-only brief.",
+        "No independently retained consensus or options-implied expectation source; this is not a directional earnings thesis."
+      ],
+      "sources": {
+        "calendar": "https://api.nasdaq.com/api/calendar/earnings?date=2026-12-09",
+        "market": "https://query2.finance.yahoo.com/v8/finance/chart/OXM?period1=1784246400&period2=1796428800&interval=1d"
+      },
+      "market_context": {
+        "frozen_close": 22.940000534057617,
+        "r5_pct": -14.21091723854433,
+        "rv20_annualized_pct": 32.223368571114335,
+        "distance_from_60d_high_pct": -27.243894594097405,
+        "relative_volume": 1.6481994459833793,
+        "market_last_date": "2026-12-04",
+        "triage_flags": [
+          "price_below_50",
+          "market_cap_below_2bn",
+          "distance_from_60d_high_20pct",
+          "absolute_r5_10pct",
+          "relative_volume_above_1_5x"
+        ],
+        "ranking_parts": {
+          "triage_flags": 60.0,
+          "five_day_move": 17.053100686253195,
+          "realized_volatility": 7.089141085645154,
+          "distance_from_high": 4.359023135055585,
+          "relative_volume": 4.120498614958448
+        }
+      },
+      "ranking_score": 92.6
+    },
+    {
+      "symbol": "RENT",
+      "company": "Rent the Runway, Inc.",
+      "report_date": "2026-12-10",
+      "timing": "time-pre-market",
+      "event_focus": "RENT is scheduled to report pre market on 2026-12-10. At the frozen 2026-12-04 close, it was $1.60, -17.5% over five sessions and -43.3% from its 60-session high; the market-only screen flags price_below_50, market_cap_below_2bn, distance_from_60d_high_20pct, absolute_r5_10pct.",
+      "trigger": "Keep this as an event-elasticity study only if the scheduled date/timing remains confirmed and the release produces a material change against the pre-event market state (five-day move -17.5%, annualized 20-session realized volatility 51.9%).",
+      "invalidation": "Remove from this edition if the issuer changes the report date or timing, or if the frozen market snapshot cannot be reproduced from the retained chart response; this brief makes no directional earnings or valuation claim.",
+      "evidence_grade": "C",
+      "evidence_gaps": [
+        "No retained issuer-specific forward guidance or KPI extraction for this automated market-only brief.",
+        "No independently retained consensus or options-implied expectation source; this is not a directional earnings thesis."
+      ],
+      "sources": {
+        "calendar": "https://api.nasdaq.com/api/calendar/earnings?date=2026-12-10",
+        "market": "https://query2.finance.yahoo.com/v8/finance/chart/RENT?period1=1784246400&period2=1796428800&interval=1d"
+      },
+      "market_context": {
+        "frozen_close": 1.600000023841858,
+        "r5_pct": -17.525774399498584,
+        "rv20_annualized_pct": 51.87165298196514,
+        "distance_from_60d_high_pct": -43.26240915892603,
+        "relative_volume": 0.7963223319500957,
+        "market_last_date": "2026-12-04",
+        "triage_flags": [
+          "price_below_50",
+          "market_cap_below_2bn",
+          "distance_from_60d_high_20pct",
+          "absolute_r5_10pct"
+        ],
+        "ranking_parts": {
+          "triage_flags": 48.0,
+          "five_day_move": 21.0309292793983,
+          "realized_volatility": 11.411763656032331,
+          "distance_from_high": 6.921985465428166,
+          "relative_volume": 1.9908058298752394
+        }
+      },
+      "ranking_score": 89.4
+    },
+    {
+      "symbol": "ANTA",
+      "company": "Antalpha Platform Holding Company",
+      "report_date": "2026-12-08",
+      "timing": "time-pre-market",
+      "event_focus": "ANTA is scheduled to report pre market on 2026-12-08. At the frozen 2026-12-04 close, it was $1.20, 0.8% over five sessions and -67.8% from its 60-session high; the market-only screen flags price_below_50, market_cap_below_2bn, rv20_top_quartile, distance_from_60d_high_20pct.",
+      "trigger": "Keep this as an event-elasticity study only if the scheduled date/timing remains confirmed and the release produces a material change against the pre-event market state (five-day move 0.8%, annualized 20-session realized volatility 116.3%).",
+      "invalidation": "Remove from this edition if the issuer changes the report date or timing, or if the frozen market snapshot cannot be reproduced from the retained chart response; this brief makes no directional earnings or valuation claim.",
+      "evidence_grade": "C",
+      "evidence_gaps": [
+        "No retained issuer-specific forward guidance or KPI extraction for this automated market-only brief.",
+        "No independently retained consensus or options-implied expectation source; this is not a directional earnings thesis."
+      ],
+      "sources": {
+        "calendar": "https://api.nasdaq.com/api/calendar/earnings?date=2026-12-08",
+        "market": "https://query2.finance.yahoo.com/v8/finance/chart/ANTA?period1=1784246400&period2=1796428800&interval=1d"
+      },
+      "market_context": {
+        "frozen_close": 1.2000000476837158,
+        "r5_pct": 0.84033529263976,
+        "rv20_annualized_pct": 116.33104543868554,
+        "distance_from_60d_high_pct": -67.7852327944668,
+        "relative_volume": 0.33977989101399725,
+        "market_last_date": "2026-12-04",
+        "triage_flags": [
+          "price_below_50",
+          "market_cap_below_2bn",
+          "rv20_top_quartile",
+          "distance_from_60d_high_20pct"
+        ],
+        "ranking_parts": {
+          "triage_flags": 48.0,
+          "five_day_move": 1.008402351167712,
+          "realized_volatility": 25.59282999651082,
+          "distance_from_high": 9.6,
+          "relative_volume": 0.8494497275349931
+        }
+      },
+      "ranking_score": 85.1
+    },
+    {
+      "symbol": "MIND",
+      "company": "MIND Technology, Inc.",
+      "report_date": "2026-12-08",
+      "timing": "time-after-hours",
+      "event_focus": "MIND is scheduled to report after hours on 2026-12-08. At the frozen 2026-12-04 close, it was $2.67, 13.1% over five sessions and -42.1% from its 60-session high; the market-only screen flags price_below_50, market_cap_below_2bn, distance_from_60d_high_20pct, absolute_r5_10pct.",
+      "trigger": "Keep this as an event-elasticity study only if the scheduled date/timing remains confirmed and the release produces a material change against the pre-event market state (five-day move 13.1%, annualized 20-session realized volatility 34.0%).",
+      "invalidation": "Remove from this edition if the issuer changes the report date or timing, or if the frozen market snapshot cannot be reproduced from the retained chart response; this brief makes no directional earnings or valuation claim.",
+      "evidence_grade": "C",
+      "evidence_gaps": [
+        "No retained issuer-specific forward guidance or KPI extraction for this automated market-only brief.",
+        "No independently retained consensus or options-implied expectation source; this is not a directional earnings thesis."
+      ],
+      "sources": {
+        "calendar": "https://api.nasdaq.com/api/calendar/earnings?date=2026-12-08",
+        "market": "https://query2.finance.yahoo.com/v8/finance/chart/MIND?period1=1784246400&period2=1796428800&interval=1d"
+      },
+      "market_context": {
+        "frozen_close": 2.6700000762939453,
+        "r5_pct": 13.13560148211501,
+        "rv20_annualized_pct": 33.96766664453907,
+        "distance_from_60d_high_pct": -42.08242952352178,
+        "relative_volume": 0.4192726739301479,
+        "market_last_date": "2026-12-04",
+        "triage_flags": [
+          "price_below_50",
+          "market_cap_below_2bn",
+          "distance_from_60d_high_20pct",
+          "absolute_r5_10pct"
+        ],
+        "ranking_parts": {
+          "triage_flags": 48.0,
+          "five_day_move": 15.762721778538012,
+          "realized_volatility": 7.472886661798596,
+          "distance_from_high": 6.733188723763485,
+          "relative_volume": 1.0481816848253698
+        }
+      },
+      "ranking_score": 79.0
+    },
+    {
+      "symbol": "DLHC",
+      "company": "DLH Holdings Corp.",
+      "report_date": "2026-12-09",
+      "timing": "time-after-hours",
+      "event_focus": "DLHC is scheduled to report after hours on 2026-12-09. At the frozen 2026-12-04 close, it was $2.54, -2.7% over five sessions and -41.1% from its 60-session high; the market-only screen flags price_below_50, market_cap_below_2bn, distance_from_60d_high_20pct, relative_volume_above_1_5x.",
+      "trigger": "Keep this as an event-elasticity study only if the scheduled date/timing remains confirmed and the release produces a material change against the pre-event market state (five-day move -2.7%, annualized 20-session realized volatility 50.3%).",
+      "invalidation": "Remove from this edition if the issuer changes the report date or timing, or if the frozen market snapshot cannot be reproduced from the retained chart response; this brief makes no directional earnings or valuation claim.",
+      "evidence_grade": "C",
+      "evidence_gaps": [
+        "No retained issuer-specific forward guidance or KPI extraction for this automated market-only brief.",
+        "No independently retained consensus or options-implied expectation source; this is not a directional earnings thesis."
+      ],
+      "sources": {
+        "calendar": "https://api.nasdaq.com/api/calendar/earnings?date=2026-12-09",
+        "market": "https://query2.finance.yahoo.com/v8/finance/chart/DLHC?period1=1784246400&period2=1796428800&interval=1d"
+      },
+      "market_context": {
+        "frozen_close": 2.5399999618530273,
+        "r5_pct": -2.6819898872152192,
+        "rv20_annualized_pct": 50.32602130853764,
+        "distance_from_60d_high_pct": -41.06728548550819,
+        "relative_volume": 5.5131803660225085,
+        "market_last_date": "2026-12-04",
+        "triage_flags": [
+          "price_below_50",
+          "market_cap_below_2bn",
+          "distance_from_60d_high_20pct",
+          "relative_volume_above_1_5x"
+        ],
+        "ranking_parts": {
+          "triage_flags": 48.0,
+          "five_day_move": 3.218387864658263,
+          "realized_volatility": 11.07172468787828,
+          "distance_from_high": 6.57076567768131,
+          "relative_volume": 10.0
+        }
+      },
+      "ranking_score": 78.9
+    },
+    {
+      "symbol": "LAKE",
+      "company": "Lakeland Industries, Inc.",
+      "report_date": "2026-12-10",
+      "timing": "time-after-hours",
+      "event_focus": "LAKE is scheduled to report after hours on 2026-12-10. At the frozen 2026-12-04 close, it was $10.28, 21.5% over five sessions and -12.7% from its 60-session high; the market-only screen flags price_below_50, market_cap_below_2bn, absolute_r5_10pct.",
+      "trigger": "Keep this as an event-elasticity study only if the scheduled date/timing remains confirmed and the release produces a material change against the pre-event market state (five-day move 21.5%, annualized 20-session realized volatility 47.7%).",
+      "invalidation": "Remove from this edition if the issuer changes the report date or timing, or if the frozen market snapshot cannot be reproduced from the retained chart response; this brief makes no directional earnings or valuation claim.",
+      "evidence_grade": "C",
+      "evidence_gaps": [
+        "No retained issuer-specific forward guidance or KPI extraction for this automated market-only brief.",
+        "No independently retained consensus or options-implied expectation source; this is not a directional earnings thesis."
+      ],
+      "sources": {
+        "calendar": "https://api.nasdaq.com/api/calendar/earnings?date=2026-12-10",
+        "market": "https://query2.finance.yahoo.com/v8/finance/chart/LAKE?period1=1784246400&period2=1796428800&interval=1d"
+      },
+      "market_context": {
+        "frozen_close": 10.279999732971191,
+        "r5_pct": 21.51299865978322,
+        "rv20_annualized_pct": 47.682797124653064,
+        "distance_from_60d_high_pct": -12.659308979122875,
+        "relative_volume": 0.9520317173423939,
+        "market_last_date": "2026-12-04",
+        "triage_flags": [
+          "price_below_50",
+          "market_cap_below_2bn",
+          "absolute_r5_10pct"
+        ],
+        "ranking_parts": {
+          "triage_flags": 36.0,
+          "five_day_move": 25.815598391739865,
+          "realized_volatility": 10.490215367423675,
+          "distance_from_high": 2.02548943665966,
+          "relative_volume": 2.3800792933559847
+        }
+      },
+      "ranking_score": 76.7
+    }
+  ]
+}

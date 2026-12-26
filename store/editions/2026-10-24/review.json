@@ -1,0 +1,15 @@
+{
+  "schema": "winnow.research-review.v3",
+  "edition_date": "2026-10-24",
+  "status": "approved",
+  "dossier_sha256": "e5be24519d3a8ca3969bf783333da9b21fa0468d6f3869de272dcddf7e637b53",
+  "reviewed_at": "2026-10-24T14:17:57+00:00",
+  "checks": {
+    "window_membership": "pass",
+    "known_event_timing": "pass",
+    "frozen_market_snapshot": "pass",
+    "no_issuer_or_directional_claims": "pass",
+    "source_url_presence": "pass"
+  },
+  "review_scope": "Deterministic factual review for the market-only Lane 2 brief; it does not certify issuer fundamentals, consensus expectations, or a price direction."
+}
