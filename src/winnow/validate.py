@@ -128,7 +128,11 @@ def validate(dossier: dict[str, Any], *, strict: bool = True) -> list[Issue]:
             if not isinstance(row.get("evidence_gaps", []), list):
                 add(Issue("gaps", "evidence_gaps must be a list", **tag))
             sources = row.get("sources")
-            need = ("calendar", "market") + (("issuer",) if lane == "lane1" else ())
+            # Grade A gate: the method promises an external expectations source
+            # (and an issuer filing) behind every Grade A. Enforce it here so a
+            # Grade A can never publish on calendar/market/issuer alone.
+            need = ("calendar", "market") + (("issuer",) if lane == "lane1" or row.get("evidence_grade") == "A" else ()) \
+                + (("expectations",) if row.get("evidence_grade") == "A" else ())
             if not isinstance(sources, dict) or any(not is_public_https(sources.get(k)) for k in need):
                 add(Issue("sources", f"public https source URLs required for: {', '.join(need)}", **tag))
             elif any(not is_public_https(v) for v in sources.values()):
@@ -238,6 +242,8 @@ def independent_review_issues(dossier: dict[str, Any], digest: str, artifact: di
             continue
         if sources.get('issuer') not in {c.get('url') for c in checks if isinstance(c, dict)}:
             fail(f'{symbol}: retained primary issuer URL not checked')
+        if expected[symbol].get('evidence_grade') == 'A' and sources.get('expectations') not in {c.get('url') for c in checks if isinstance(c, dict)}:
+            fail(f'{symbol}: Grade A external expectations URL not checked')
         for check in checks:
             if not isinstance(check, dict) or check.get('url') not in sources.values() or len(squash(check.get('quote'))) < 20 or len(squash(check.get('supports'))) < 20 or not (check.get('contradictions') == [] or (isinstance(check.get('contradictions'), str) and len(squash(check['contradictions'])) >= 20)):
                 fail(f'{symbol}: source check missing quote/support or explicit contradiction assessment')

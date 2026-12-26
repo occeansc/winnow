@@ -97,6 +97,29 @@ class ValidateTests(unittest.TestCase):
         codes = {i.code for i in blocking(validate(d))}
         self.assertIn("sources", codes); self.assertIn("grade", codes)
 
+    def test_grade_a_requires_external_expectations_source(self):
+        # Lane 1 Grade A with issuer but no expectations source: blocked.
+        d = good_dossier(); row = copy.deepcopy(d["lane2"][0]); row["thesis"] = row.pop("event_focus")
+        row["evidence_grade"] = "A"; row["sources"]["issuer"] = "https://www.sec.gov/Archives/x"; d["lane1"] = [row]
+        issues = blocking(validate(d))
+        self.assertTrue(any(i.code == "sources" and "expectations" in i.message for i in issues))
+        # Adding a public https expectations source clears the gate.
+        row["sources"]["expectations"] = "https://www.marketbeat.com/stocks/NASDAQ/ACME/earnings/"
+        self.assertEqual(blocking(validate(d)), [])
+        # A non-https expectations URL does not satisfy Grade A.
+        row["sources"]["expectations"] = "http://example.com/estimates"
+        self.assertTrue(any(i.code == "sources" for i in blocking(validate(d))))
+        # Grade B needs no expectations source.
+        row["evidence_grade"] = "B"; del row["sources"]["expectations"]
+        self.assertEqual(blocking(validate(d)), [])
+
+    def test_grade_a_in_lane2_also_requires_issuer_and_expectations(self):
+        d = good_dossier(); d["lane2"][0]["evidence_grade"] = "A"
+        self.assertTrue(any(i.code == "sources" for i in blocking(validate(d))))
+        d["lane2"][0]["sources"]["issuer"] = "https://www.sec.gov/Archives/x"
+        d["lane2"][0]["sources"]["expectations"] = "https://www.marketbeat.com/stocks/NASDAQ/ACME/earnings/"
+        self.assertEqual(blocking(validate(d)), [])
+
 
 class ReviewTests(Workspace):
     def test_review_approves_clean_dossier_and_publishes(self):

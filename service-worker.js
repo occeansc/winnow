@@ -1,5 +1,5 @@
-/* Winnow 5.2.0: fonts and icons cache-first, everything else network-first. */
-var CACHE = 'winnow-5.2.0';
+/* Winnow 5.2.1: fonts and icons cache-first, everything else network-first. */
+var CACHE = 'winnow-5.2.1';
 var ASSETS = ['./', 'index.html', 'ledger.html', 'method.html', 'offline.html', 'styles.css', 'app.js',
   'manifest.webmanifest', 'fonts/inter.woff2', 'fonts/source-serif.woff2',
   'icon-192.png', 'icon-512.png', 'apple-touch-icon.png', 'favicon.ico'];

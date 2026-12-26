@@ -1,6 +1,6 @@
 # Winnow
 
-Source-backed pre-earnings research for US-listed issuers, published as a static site. Version 5.2.0.
+Source-backed pre-earnings research for US-listed issuers, published as a static site. Version 5.2.1.
 
 Two lanes: Forward path (issuer research, admitted only with evidence and independent review) and Event elasticity (a transparent market screen). Every edition is immutable and hash-bound to its review in the ledger.
 

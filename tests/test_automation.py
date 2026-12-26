@@ -171,6 +171,19 @@ class IndependentReviewTests(Workspace):
         r.write_bytes(dump_json(review));self.store.publish(d,r)
         self.assertEqual(self.store.verify(),[])
 
+    def test_grade_a_reviewer_must_check_expectations_source(self):
+        dossier,d,_,artifact=self.inputs()
+        dossier['lane1'][0]['evidence_grade']='A'
+        dossier['lane1'][0]['sources']['expectations']='https://www.marketbeat.com/stocks/NASDAQ/ACME/earnings/'
+        # Issuer-only source checks no longer suffice for Grade A.
+        issues=independent_review_issues(dossier,sha256_file(d),artifact)
+        self.assertTrue(any('expectations' in str(i) for i in issues))
+        artifact['candidates'][0]['source_checks'].append(
+            {'url':dossier['lane1'][0]['sources']['expectations'],
+             'quote':'TEST FIXTURE quoted expectations text sufficiently long.',
+             'supports':'TEST FIXTURE expectations claim sufficiently long.','contradictions':[]})
+        self.assertEqual(independent_review_issues(dossier,sha256_file(d),artifact),[])
+
     def test_actual_bridge_field_names_and_string_assessment(self):
         dossier,d,r,artifact=self.inputs()
         artifact['reviewed_atUTC']=artifact.pop('reviewed_at')
