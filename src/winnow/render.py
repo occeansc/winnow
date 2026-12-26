@@ -75,8 +75,10 @@ def page(title: str, body: str, *, depth: int, active: str, description: str) ->
 <link rel="manifest" href="{up}manifest.webmanifest">
 <link rel="preload" href="{up}fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="{up}fonts/source-serif.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="{up}styles.css">
-<script src="{up}app.js" defer></script>
+<style>html{{background:#f3f4f6}}@media(prefers-color-scheme:dark){{html{{background:#07111d}}}}body{{margin:0}}.safe-top,.top,.hero{{background:#0b1f33;color:#fff}}</style>
+<script>document.documentElement.classList.add('js')</script>
+<link rel="stylesheet" href="{up}styles.css?v={__version__}">
+<script src="{up}app.js?v={__version__}" defer></script>
 <script defer src="/_vercel/insights/script.js"></script>
 </head>
 <body>

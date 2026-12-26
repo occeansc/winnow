@@ -252,7 +252,7 @@ class RenderTests(unittest.TestCase):
             for href in re.findall(r'(?:href|src)="([^"#:]+)"', page.read_text()):
                 if href.startswith(("http", "mailto", "/_vercel/")):
                     continue
-                self.assertTrue((page.parent / href).resolve().exists(), f"{page.name} -> {href}")
+                self.assertTrue((page.parent / href.split("?")[0]).resolve().exists(), f"{page.name} -> {href}")
 
     def test_external_links_are_https_and_noopener(self):
         for a in re.findall(r'<a [^>]*href="(https?://[^"]+)"[^>]*>', self.index):

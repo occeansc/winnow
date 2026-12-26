@@ -35,6 +35,17 @@ class ReleaseTests(unittest.TestCase):
         self.assertIn(f"var CACHE = 'winnow-{__version__}';", self.read("service-worker.js"))
         self.assertIn(f"Winnow {__version__}", self.read("index.html"))
 
+    def test_first_paint_has_no_loading_flash(self):
+        index = self.read("index.html")
+        self.assertIn(f'href="styles.css?v={__version__}"', index)
+        self.assertIn(f'src="app.js?v={__version__}"', index)
+        # js class and critical colours land before the stylesheet, so tools never pop in.
+        self.assertLess(index.index("classList.add('js')"), index.index('rel="stylesheet"'))
+        self.assertLess(index.index(".safe-top,.top,.hero"), index.index('rel="stylesheet"'))
+        styles = self.read("styles.css")
+        self.assertEqual(styles.count("font-display:optional"), 2)
+        self.assertNotIn("font-display:swap", styles)
+
     def test_every_page_keeps_analytics(self):
         for page in self.site.rglob("*.html"):
             self.assertIn('src="/_vercel/insights/script.js"', page.read_text(), page.name)
@@ -42,7 +53,7 @@ class ReleaseTests(unittest.TestCase):
     def test_precached_assets_exist_and_are_synced(self):
         listed = re.search(r"var ASSETS = \[(.*?)\];", self.read("service-worker.js"), re.S).group(1)
         for rel in re.findall(r"'([^']+)'", listed):
-            self.assertTrue((self.site / rel).exists(), rel)
+            self.assertTrue((self.site / rel.split('?')[0]).exists(), rel)
         root = self.tmp / "root"
         root.mkdir()
         sync_site(self.site, root)

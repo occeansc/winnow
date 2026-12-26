@@ -1,6 +1,6 @@
 /* Winnow __VERSION__: fonts and icons cache-first, everything else network-first. */
 var CACHE = 'winnow-__VERSION__';
-var ASSETS = ['./', 'index.html', 'ledger.html', 'method.html', 'offline.html', 'styles.css', 'app.js',
+var ASSETS = ['./', 'index.html', 'ledger.html', 'method.html', 'offline.html', 'styles.css?v=__VERSION__', 'app.js?v=__VERSION__',
   'manifest.webmanifest', 'fonts/inter.woff2', 'fonts/source-serif.woff2',
   'icon-192.png', 'icon-512.png', 'apple-touch-icon.png', 'favicon.ico'];
 

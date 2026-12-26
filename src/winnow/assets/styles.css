@@ -1,6 +1,6 @@
 /* Winnow: design tokens first, components second. Fonts are self-hosted (fonts/OFL.txt). */
-@font-face{font-family:Inter;src:url(fonts/inter.woff2) format("woff2");font-weight:100 900;font-display:swap}
-@font-face{font-family:"Source Serif";src:url(fonts/source-serif.woff2) format("woff2");font-weight:200 900;font-display:swap}
+@font-face{font-family:Inter;src:url(fonts/inter.woff2) format("woff2");font-weight:100 900;font-display:optional}
+@font-face{font-family:"Source Serif";src:url(fonts/source-serif.woff2) format("woff2");font-weight:200 900;font-display:optional}
 :root{
   color-scheme:light dark;
   --navy:#0b1f33; --navy-line:#24405c; --navy-muted:#a9bbce; --navy-gold:#f2c565;
