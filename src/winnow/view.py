@@ -1,14 +1,13 @@
 """Turn stored dossiers into a presentation model.
 
 Nothing here changes research content. It only normalises, labels and derives
-display facts (event status, dedupe of boilerplate, readable one-line summaries),
+display facts (event status, labels),
 so the renderer never has to parse snake_case or guess about missing fields.
 """
 from __future__ import annotations
 
 import datetime as dt
-import re
-from dataclasses import dataclass, field
+from dataclasses import dataclass
 from typing import Any
 
 from . import labels
@@ -49,7 +48,6 @@ class Edition:
     lane1: list[Candidate]
     lane2: list[Candidate]
     scope_note: str
-    shared: dict[str, dict[str, str]] = field(default_factory=dict)  # lane -> field -> boilerplate shown once
 
     @property
     def rows(self) -> list[Candidate]:
@@ -73,39 +71,6 @@ def _pct(x: float, signed: bool = True) -> str:
 
 def money(x: float) -> str:
     return f"${x:,.2f}" if x < 1000 else f"${x:,.0f}"
-
-
-def lane2_summary(c: Candidate) -> str:
-    m = c.market
-    if not m:
-        return ""
-    direction = "Down" if m["r5"] < 0 else "Up"
-    below = abs(m["dist"])
-    vol = m["relvol"]
-    vol_txt = f"{vol:.1f}x normal volume" if vol >= 1.5 else ("volume near normal" if vol >= 0.7 else "quiet volume")
-    return f"{direction} {abs(m['r5']):.0f}% in five sessions, {below:.0f}% below its 60-session high, on {vol_txt}."
-
-
-_DIGITS = re.compile(r"[-+]?\d[\d,.]*%?")
-
-
-def _shape(text: str, symbol: str) -> str:
-    return _DIGITS.sub("#", text.replace(symbol, "$"))
-
-
-def _shared(rows: list[Candidate], attr: str) -> str | None:
-    """If every row's text is the same sentence modulo numbers/ticker, return one example."""
-    if len(rows) < 3:
-        return None
-    shapes = {_shape(getattr(r, attr), r.symbol) for r in rows}
-    if len(shapes) != 1:
-        return None
-    return _generic(rows[0], getattr(rows[0], attr))
-
-
-def _generic(row: Candidate, text: str) -> str:
-    out = text.replace(row.symbol, "the issuer")
-    return _DIGITS.sub("the measured figure", out)
 
 
 def candidate(lane: str, row: dict[str, Any], as_of: dt.datetime) -> Candidate:
@@ -151,17 +116,8 @@ def edition(entry_id: str, dossier: dict[str, Any]) -> Edition:
     lane1 = [candidate("lane1", r, as_of) for r in dossier.get("lane1", [])]
     lane2 = [candidate("lane2", r, as_of) for r in dossier.get("lane2", [])]
     lane2.sort(key=lambda c: (-(c.score or 0), c.symbol))
-    ed = Edition(
+    return Edition(
         id=entry_id, date=parse_date(dossier["edition_date"]), start=parse_date(win["start"]), end=parse_date(win["end"]),
         kind=meta["publication_kind"], as_of=as_of, observed=meta.get("calendar_rows_observed"),
         eligible=meta.get("eligible_event_count"), lane1=lane1, lane2=lane2, scope_note=squash(meta.get("scope_note")),
     )
-    for lane, rows in (("lane1", lane1), ("lane2", lane2)):
-        found = {}
-        for attr in ("trigger", "invalidation"):
-            text = _shared(rows, attr)
-            if text:
-                found[attr] = text
-        if found:
-            ed.shared[lane] = found
-    return ed

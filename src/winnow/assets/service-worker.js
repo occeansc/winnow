@@ -1,38 +1,52 @@
-/* Winnow 5.0.0: network-first pages and data, cache-first static assets. */
-var CACHE = 'winnow-5.0.0';
-var ASSETS = ['./', 'index.html', 'ledger.html', 'method.html', 'styles.css', 'app.js',
-  'manifest.webmanifest', 'icon-192.png', 'icon-512.png', 'apple-touch-icon.png', 'favicon.ico'];
+/* Winnow __VERSION__: fonts and icons cache-first, everything else network-first. */
+var CACHE = 'winnow-__VERSION__';
+var ASSETS = ['./', 'index.html', 'ledger.html', 'method.html', 'offline.html', 'styles.css', 'app.js',
+  'manifest.webmanifest', 'fonts/inter.woff2', 'fonts/source-serif.woff2',
+  'icon-192.png', 'icon-512.png', 'apple-touch-icon.png', 'favicon.ico'];
 
 self.addEventListener('install', function (e) {
-  e.waitUntil(caches.open(CACHE).then(function (c) { return c.addAll(ASSETS); })
-    .then(function () { return self.skipWaiting(); }));
+  e.waitUntil(caches.open(CACHE).then(function (c) {
+    // Bypass the HTTP cache so a new release never precaches old files.
+    return c.addAll(ASSETS.map(function (u) { return new Request(u, { cache: 'reload' }); }));
+  }).then(function () { return self.skipWaiting(); }));
 });
 
 self.addEventListener('activate', function (e) {
   e.waitUntil(caches.keys().then(function (keys) {
-    return Promise.all(keys.filter(function (k) { return k !== CACHE; })
-      .map(function (k) { return caches.delete(k); }));
-  }).then(function () { return self.clients.claim(); }));
+    var old = keys.filter(function (k) { return k.indexOf('winnow-') === 0 && k !== CACHE; });
+    return Promise.all(old.map(function (k) { return caches.delete(k); }))
+      .then(function () { return self.clients.claim(); })
+      .then(function () {
+        // The 5.0.0 worker served old styles against new pages: reload open windows once.
+        if (old.indexOf('winnow-5.0.0') === -1) return;
+        return self.clients.matchAll({ type: 'window' }).then(function (open) {
+          open.forEach(function (client) { client.navigate(client.url); });
+        });
+      });
+  }));
 });
 
-self.addEventListener('fetch', function (e) {
-  var url = new URL(e.request.url);
-  if (e.request.method !== 'GET' || url.origin !== self.location.origin) return;
-  var fresh = e.request.mode === 'navigate' || url.pathname.endsWith('.html') ||
-    url.pathname.indexOf('/data/') !== -1;
-  if (fresh) {
-    e.respondWith(fetch(e.request).then(function (res) {
-      var copy = res.clone();
-      caches.open(CACHE).then(function (c) { c.put(e.request, copy); });
-      return res;
-    }).catch(function () { return caches.match(e.request); }));
-  } else {
-    e.respondWith(caches.match(e.request).then(function (hit) {
-      return hit || fetch(e.request).then(function (res) {
-        var copy = res.clone();
-        caches.open(CACHE).then(function (c) { c.put(e.request, copy); });
-        return res;
-      });
-    }));
+function save(request, response) {
+  if (response.ok) {
+    var copy = response.clone();
+    caches.open(CACHE).then(function (c) { c.put(request, copy); });
   }
+  return response;
+}
+
+self.addEventListener('fetch', function (e) {
+  var request = e.request, url = new URL(request.url);
+  if (request.method !== 'GET' || url.origin !== self.location.origin || url.pathname.indexOf('/_vercel/') === 0) return;
+  if (/\.(woff2|png|ico)$/.test(url.pathname)) {
+    e.respondWith(caches.match(request).then(function (hit) {
+      return hit || fetch(request).then(function (res) { return save(request, res); });
+    }));
+    return;
+  }
+  e.respondWith(fetch(request).then(function (res) { return save(request, res); }).catch(function () {
+    return caches.match(request, { ignoreSearch: true }).then(function (hit) {
+      if (hit) return hit;
+      return request.mode === 'navigate' ? caches.match('offline.html') : Response.error();
+    });
+  }));
 });
