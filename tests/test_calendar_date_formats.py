@@ -11,7 +11,7 @@ from winnow.util import sha256_file
 
 class CalendarDateFormatTests(unittest.TestCase):
     def test_cross_year_collector_keeps_unknown_holiday_without_blocking_covered_days(self):
-        def fetch(folder, stem, urls):
+        def fetch(folder, stem, urls, **kwargs):
             path = folder / (stem + '.raw')
             if stem.startswith('calendar_'):
                 day = dt.date.fromisoformat(stem[len('calendar_'):])

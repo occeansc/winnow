@@ -4,9 +4,15 @@ on:
   schedule:
     # 17:00 US Eastern is 21:00 UTC in daylight time and 22:00 UTC in standard
     # time. Both fire; scripts/refresh.py guards the actual ET day and time
-    # and skips the duplicate.
+    # (17:00-23:59 ET) and skips duplicates. GitHub cron can run hours late,
+    # so a late same-evening firing and a next-morning recovery firing are
+    # included; the guard publishes each cycle at most once.
     - cron: "0 21 * * 1,5"
     - cron: "0 22 * * 1,5"
+    - cron: "0 2 * * 2,6"
+    # 09:00 ET recovery (Tue/Sat): 13:00 UTC daylight, 14:00 UTC standard.
+    - cron: "0 13 * * 2,6"
+    - cron: "0 14 * * 2,6"
   workflow_dispatch:
 
 permissions:

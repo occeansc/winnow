@@ -31,7 +31,7 @@ class HolidayCalendarTests(Workspace):
         self.open_null = False
         self.empty = False
 
-    def fake_fetch(self, folder, stem, urls):
+    def fake_fetch(self, folder, stem, urls, **kwargs):
         # All bytes here are explicit TEST FIXTURES; real transport isn't called.
         path = folder / (stem + '.raw')
         if stem.startswith('calendar_'):

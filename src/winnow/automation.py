@@ -42,16 +42,21 @@ def window(mode, moment):
     start = day + dt.timedelta(days=3) if mode == 'friday' else day
     return start, start + dt.timedelta(days=4)
 
-def fetch(folder, stem, urls):
-    """Two bounded attempts per provider; retain even non-200 response bodies."""
+def fetch(folder, stem, urls, *, attempts=2, backoffs=(0.3,), timeout=15):
+    """Bounded attempts per provider; retain even non-200 response bodies.
+
+    Calendar callers pass more attempts with exponential backoff: a single
+    provider outage must not silently kill an edition, but the cycle still
+    fails closed if every attempt fails.
+    """
     records = []
     for index, url in enumerate(urls):
-        for attempt in range(1, 3):
+        for attempt in range(1, attempts + 1):
             path = folder / f'{stem}_p{index}_a{attempt}.raw'
             rec = {'url': url, 'file': path.name, 'started_at': now().isoformat(), 'attempt': attempt}
             try:
-                req = urllib.request.Request(url, headers={'User-Agent': UA, 'Accept': 'application/json,text/html', 'Referer': 'https://www.nasdaq.com/'})
-                with urllib.request.urlopen(req, timeout=15) as response:
+                req = urllib.request.Request(url, headers={'User-Agent': UA, 'Accept': 'application/json,text/html', 'Accept-Language': 'en-US,en;q=0.9', 'Referer': 'https://www.nasdaq.com/'})
+                with urllib.request.urlopen(req, timeout=timeout) as response:
                     content = response.read(12_000_001)
                     if len(content) > 12_000_000:
                         raise ValueError('response exceeded 12MB bound')
@@ -69,8 +74,8 @@ def fetch(folder, stem, urls):
             records.append(rec)
             if rec['status'] == 'ok':
                 return path, records
-            if attempt == 1:
-                time.sleep(0.3)
+            if attempt <= len(backoffs):
+                time.sleep(backoffs[attempt - 1])
     return None, records
 
 def secondary_coverage(text, days):
@@ -184,7 +189,8 @@ def collect(folder, start, end):
     blockers = []
     exceptions = []
     def calendar(day):
-        path, recs = fetch(folder, f'calendar_{day}', [f'https://api.nasdaq.com/api/calendar/earnings?date={day}'])
+        path, recs = fetch(folder, f'calendar_{day}', [f'https://api.nasdaq.com/api/calendar/earnings?date={day}'],
+                           attempts=4, backoffs=(2, 5, 12), timeout=25)
         valid = False
         exception = None
         if path:
@@ -202,13 +208,15 @@ def collect(folder, start, end):
         for rec in recs:
             rec.update(provider='Nasdaq', date=day)
         return day, valid, recs, exception
-    with cf.ThreadPoolExecutor(max_workers=5) as pool:
-        for day, valid, recs, exception in pool.map(calendar, days):
-            sources.extend(recs)
-            if exception:
-                exceptions.append(exception)
-            elif not valid:
-                blockers.append(f'primary calendar unavailable or invalid for {day}')
+    # Sequential, not a 5-way burst: parallel calendar hits invite the
+    # timeouts/rate-limiting that killed the 28 Dec cycle.
+    for day in days:
+        day, valid, recs, exception = calendar(day)
+        sources.extend(recs)
+        if exception:
+            exceptions.append(exception)
+        elif not valid:
+            blockers.append(f'primary calendar unavailable or invalid for {day}')
     secondary, recs = fetch(folder, 'stockanalysis_calendar', [f'https://stockanalysis.com/stocks/earnings-calendar/?date={end}'])
     counts = secondary_coverage(secondary.read_text(errors='replace'), set(days)) if secondary else {}
     for rec in recs:
