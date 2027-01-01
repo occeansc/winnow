@@ -339,6 +339,25 @@
         "end": "2026-12-11",
         "start": "2026-12-07"
       }
+    },
+    {
+      "calendar_rows_observed": 64,
+      "dossier_sha256": "9dfffaec27c893f1314e926c3c63e085814aae9bd86aa4f47504cc289e4e3f36",
+      "edition_date": "2027-01-01",
+      "edition_id": "2027-01-01",
+      "eligible_event_count": 32,
+      "findings": {
+        "look_ahead_rows": 0
+      },
+      "lane1": 0,
+      "lane2": 12,
+      "publication_kind": "normal_friday",
+      "published_at": "2027-01-01T21:51:05+00:00",
+      "review_sha256": "cc9000930ba72b5829be9e9a64d86b18c23120ecf7cbf752498776c544f23ab7",
+      "window": {
+        "end": "2027-01-08",
+        "start": "2027-01-04"
+      }
     }
   ],
   "schema": "winnow.ledger.v5"

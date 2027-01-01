@@ -1,0 +1,23 @@
+{
+  "checks": {
+    "contract_shape": "pass",
+    "known_event_timing": "pass",
+    "lane1_analyst_review": "pass",
+    "lane2_limitations_disclosed": "pass",
+    "no_look_ahead": "pass",
+    "source_urls": "pass",
+    "substantive_text_and_grades": "pass",
+    "window_membership": "pass"
+  },
+  "dossier_sha256": "9dfffaec27c893f1314e926c3c63e085814aae9bd86aa4f47504cc289e4e3f36",
+  "edition_date": "2027-01-01",
+  "independent_review": null,
+  "review_scope": "Deterministic contract review. Neither lane certifies a price direction.",
+  "reviewed_at": "2027-01-01T21:51:05.675779+00:00",
+  "reviewer": {
+    "deterministic": true,
+    "lane1_analyst": null
+  },
+  "schema": "winnow.research-review.v3",
+  "status": "approved"
+}
